@@ -178,4 +178,9 @@ export default [
     },
   },
   eslintConfigPrettier,
+  {
+    rules: {
+      curly: ["error", "multi-line"],
+    },
+  },
 ];
