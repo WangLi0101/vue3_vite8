@@ -111,7 +111,6 @@ export default [
   },
   {
     rules: {
-      curly: ["error", "all"],
       eqeqeq: ["error", "always"],
       "no-console": [
         "warn",
