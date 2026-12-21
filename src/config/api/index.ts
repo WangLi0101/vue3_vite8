@@ -8,7 +8,8 @@ type ServiceUrlMap = {
   TENDER: string;
 };
 
-export const developmentConfig: ServiceUrlMap = {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const developmentConfig: ServiceUrlMap = {
   MOCK: "/api",
   SYSTEM: "http://172.20.22.3:8080/system/api",
   SUPPORT: "http://172.20.22.3:8080/support/api",
