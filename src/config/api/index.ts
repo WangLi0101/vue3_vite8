@@ -8,40 +8,41 @@ type ServiceUrlMap = {
   TENDER: string;
 };
 
+export const developmentConfig: ServiceUrlMap = {
+  MOCK: "/api",
+  SYSTEM: "http://172.20.22.3:8080/system/api",
+  SUPPORT: "http://172.20.22.3:8080/support/api",
+  PLAN: "http://172.20.22.3:8080/plan/api",
+  TENDER: "http://172.20.22.3:8080/tender/api",
+};
+
+const stagingConfig: ServiceUrlMap = {
+  MOCK: "/api",
+  SYSTEM: "http://39.105.81.250:60001/system/api",
+  SUPPORT: "http://39.105.81.250:60001/support/api",
+  PLAN: "http://39.105.81.250:60001/plan/api",
+  TENDER: "http://39.105.81.250:60001/tender/api",
+};
+
+const productionConfig: ServiceUrlMap = {
+  MOCK: "/api",
+  SYSTEM: "http://10.61.75.123:8080/system/api",
+  SUPPORT: "http://10.61.75.123:8080/support/api",
+  PLAN: "http://10.61.75.123:8080/plan/api",
+  TENDER: "http://10.61.75.123:8080/tender/api",
+};
+
 const resolveServiceUrlMap = (): ServiceUrlMap => {
   switch (mode) {
     case "development":
-      return {
-        MOCK: "/api",
-        SYSTEM: "http://172.20.22.3:8080/system/api",
-        SUPPORT: "http://172.20.22.3:8080/support/api",
-        PLAN: "http://172.20.22.3:8080/plan/api",
-        TENDER: "http://172.20.22.3:8080/tender/api",
-      };
+      // return developmentConfig;
+      return stagingConfig;
     case "staging":
-      return {
-        MOCK: "/api",
-        SYSTEM: "http://39.105.81.250:60001/system/api",
-        SUPPORT: "http://39.105.81.250:60001/support/api",
-        PLAN: "http://39.105.81.250:60001/plan/api",
-        TENDER: "http://39.105.81.250:60001/tender/api",
-      };
+      return stagingConfig;
     case "production":
-      return {
-        MOCK: "/api",
-        SYSTEM: "http://10.61.75.123:8080/system/api",
-        SUPPORT: "http://10.61.75.123:8080/support/api",
-        PLAN: "http://10.61.75.123:8080/plan/api",
-        TENDER: "http://10.61.75.123:8080/tender/api",
-      };
+      return productionConfig;
     default:
-      return {
-        MOCK: "/api",
-        SYSTEM: "",
-        SUPPORT: "",
-        PLAN: "",
-        TENDER: "",
-      };
+      throw new Error(`未知的 API 环境: ${mode}`);
   }
 };
 

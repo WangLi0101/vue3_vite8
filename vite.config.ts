@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from "node:url";
 import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import svgLoader from "vite-svg-loader";
 
 const DEFAULT_ASSET_DIR = "assets";
@@ -27,11 +27,33 @@ const vendorChunkGroups = [
   { name: "axios", test: /[\\/]node_modules[\\/]axios[\\/]/ },
 ] as const;
 
+const normalizeBaseUrl = (baseUrl?: string) => {
+  const trimmedBaseUrl = baseUrl?.trim();
+
+  if (!trimmedBaseUrl) {
+    return "/";
+  }
+
+  let normalizedBaseUrl = trimmedBaseUrl;
+
+  if (!normalizedBaseUrl.startsWith("/")) {
+    normalizedBaseUrl = `/${normalizedBaseUrl}`;
+  }
+
+  if (!normalizedBaseUrl.endsWith("/")) {
+    normalizedBaseUrl = `${normalizedBaseUrl}/`;
+  }
+
+  return normalizedBaseUrl;
+};
+
 export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "VITE_");
   const isDevelopment = mode === "development";
   const isProduction = mode === "production";
 
   return {
+    base: normalizeBaseUrl(env.VITE_APP_BASE_URL),
     plugins: [
       svgLoader({
         defaultImport: "url",
