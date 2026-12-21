@@ -26,6 +26,14 @@ const resolveServiceUrlMap = (): ServiceUrlMap => {
         PLAN: "http://39.105.81.250:60001/plan/api",
         TENDER: "http://39.105.81.250:60001/tender/api",
       };
+    case "production":
+      return {
+        MOCK: "/api",
+        SYSTEM: "http://10.61.75.123:8080/system/api",
+        SUPPORT: "http://10.61.75.123:8080/support/api",
+        PLAN: "http://10.61.75.123:8080/plan/api",
+        TENDER: "http://10.61.75.123:8080/tender/api",
+      };
     default:
       return {
         MOCK: "/api",
